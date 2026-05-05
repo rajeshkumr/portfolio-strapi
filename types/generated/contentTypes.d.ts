@@ -1127,6 +1127,36 @@ export interface ApiProjectProject extends Schema.SingleType {
   };
 }
 
+export interface ApiRefreshRefresh extends Schema.SingleType {
+  collectionName: 'refreshes';
+  info: {
+    singularName: 'refresh';
+    pluralName: 'refreshes';
+    displayName: 'refresh';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    update: Attribute.DateTime;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::refresh.refresh',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::refresh.refresh',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiSocialSocial extends Schema.SingleType {
   collectionName: 'socials';
   info: {
@@ -1184,6 +1214,7 @@ declare module '@strapi/types' {
       'api::home.home': ApiHomeHome;
       'api::meta.meta': ApiMetaMeta;
       'api::project.project': ApiProjectProject;
+      'api::refresh.refresh': ApiRefreshRefresh;
       'api::social.social': ApiSocialSocial;
     }
   }

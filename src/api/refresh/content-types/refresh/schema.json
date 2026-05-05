@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "refreshes",
+  "info": {
+    "singularName": "refresh",
+    "pluralName": "refreshes",
+    "displayName": "refresh"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "update": {
+      "type": "datetime"
+    }
+  }
+}
